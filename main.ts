@@ -1,21 +1,20 @@
-// The Alarm Clock's Funniest Excuse.
-// Writes one single-line excuse, in the alarm clock's own voice, for
-// failing to wake its owner (<=100 chars). The clock did its job; the
-// owner snoozed it nine times, so the clock took the hint and quit.
-//
-// Run: node main.ts  (writes /output/entry.txt; override with
-// MAKEFUN_OUTPUT_DIR for a local run)
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-
-const OUT = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+// The Alarm Clock's Funniest Excuse — the clock speaks for itself.
+// The joke: the clock is not broken, it is offended — you hit snooze,
+// so it took revenge by sleeping in too.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const ENTRY =
-  'I rang. You snoozed me nine times, so I took the hint and filed for early retirement.';
+  "I rang. You hit snooze. I took it personally and went back to sleep too.";
 
-if ([...ENTRY].length > 100) throw new Error('entry over 100 characters');
-if (!ENTRY.trim()) throw new Error('entry is empty');
+// Guard: the gate needs 1-100 chars, a single line, and real (non-blank) text.
+// The punchline works because the clock has feelings: snooze was not a
+// button press, it was an insult — so the clock retaliated by sleeping in.
+if (!ENTRY || ENTRY.length > 100 || ENTRY.includes("\n") || !ENTRY.trim()) {
+  throw new Error(`Entry fails the gate: ${ENTRY.length} chars`);
+}
 
-mkdirSync(OUT, { recursive: true });
-writeFileSync(join(OUT, 'entry.txt'), ENTRY, 'utf8');
-console.log(ENTRY);
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
+console.log(`Wrote ${ENTRY.length} characters to entry.txt`);
